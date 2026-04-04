@@ -272,7 +272,7 @@
         </div>
 
         <div class="footer-bottom">
-            &copy; 2025 Mente Renovada. Todos os direitos reservados.
+            &copy; 2026 Mente Renovada. Todos os direitos reservados.
         </div>
     </div>
 </footer>
