@@ -17,7 +17,7 @@
  * @return array|array<string,mixed>  resultado retornado pela procedure ou ['success'=>true]
  * @throws PDOException
  */
-function registrarHistorico(PDO $conn, int $psicologoId, string $acao, string $descricao, string $tipo, string $dataHora = null)
+function registrarHistorico(PDO $conn, int $psicologoId, string $acao, string $descricao, string $tipo, ?string $dataHora = null)
 {
     // Fallback para mb_* se necessário
     if (!function_exists('mb_strlen')) {

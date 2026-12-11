@@ -11,13 +11,19 @@ const SMTP_HOST = 'smtp.gmail.com';
 const SMTP_USER = 'mente.renovada019@gmail.com';
 // Se você colou a app password com espaços (ex: "ujow tqeb mgsl mkyq"),
 // eu removo os espaços automaticamente antes de usar.
-const SMTP_PASS = 'ujow tqeb mgsl mkyq';
+const SMTP_PASS = 'slog dyqp vguc qffk';// app password do Gmail (não é a senha normal)
 const SMTP_PORT = 587;       // 587 para TLS, 465 para SSL
 const SMTP_SECURE = 'tls';   // 'tls' (STARTTLS) quando porta 587
 const SMTP_FROM_NAME = 'Mente Renovada';
 // -----------------------
 
-function send_verification_email($toEmail, $toName, $subject, $htmlBody, $plainBody = null) {
+function send_verification_email(
+    string $toEmail,
+    string $toName,
+    string $subject,
+    string $htmlBody,
+    ?string $plainBody = null
+): bool {
     $plainBody = $plainBody ?? strip_tags(str_replace(["</p>","<br>"], "\n", $htmlBody));
 
     $mail = new PHPMailer(true);
