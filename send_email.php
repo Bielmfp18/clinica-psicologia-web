@@ -8,10 +8,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 // --- CONFIGURE AQUI ---
 const SMTP_HOST = 'smtp.gmail.com';
-const SMTP_USER = 'mente.renovada019@gmail.com';
-// Se você colou a app password com espaços (ex: "ujow tqeb mgsl mkyq"),
-// eu removo os espaços automaticamente antes de usar.
-const SMTP_PASS = 'slog dyqp vguc qffk';// app password do Gmail (não é a senha normal)
+const SMTP_USER = 'menterenovada35@gmail.com';
 const SMTP_PORT = 587;       // 587 para TLS, 465 para SSL
 const SMTP_SECURE = 'tls';   // 'tls' (STARTTLS) quando porta 587
 const SMTP_FROM_NAME = 'Mente Renovada';
@@ -28,8 +25,14 @@ function send_verification_email(
 
     $mail = new PHPMailer(true);
     try {
+        $smtpPass = getenv('SMTP_PASS');
+        if ($smtpPass === false || trim($smtpPass) === '') {
+            error_log('SMTP_PASS não está configurada no ambiente.');
+            return false;
+        }
+
         // Remove espaços na app password caso o usuário tenha copiado com espaços
-        $smtpPass = str_replace(' ', '', SMTP_PASS);
+        $smtpPass = str_replace(' ', '', $smtpPass);
 
         // DEBUG: se precisar ver o log, descomente as duas linhas abaixo.
         // Atenção: não deixe em produção com debug ativo.
